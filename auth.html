@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar — KG IA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #08080d;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .background-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #792eff;
+            filter: blur(180px);
+            opacity: 0.16;
+            border-radius: 50%;
+            top: -250px;
+            left: -150px;
+            pointer-events: none;
+        }
+
+        .background-glow.second {
+            background: #4d20b9;
+            top: auto;
+            left: auto;
+            bottom: -300px;
+            right: -150px;
+            opacity: 0.13;
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-layout {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 1fr 440px;
+            align-items: center;
+            gap: 80px;
+        }
+
+        /* LADO ESQUERDO */
+
+        .brand-section {
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 65px;
+        }
+
+        .logo span {
+            color: #a77aff;
+        }
+
+        .brand-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border: 1px solid rgba(167,122,255,0.25);
+            background: rgba(139,92,246,0.09);
+            color: #c6a9ff;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .brand-tag span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #a77aff;
+            box-shadow: 0 0 12px #a77aff;
+        }
+
+        .brand-section h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.12;
+            letter-spacing: -3px;
+            font-weight: 800;
+            max-width: 520px;
+        }
+
+        .brand-section h1 span {
+            color: #a77aff;
+        }
+
+        .brand-description {
+            color: #92909f;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 410px;
+            margin-top: 22px;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 38px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #c5c1d0;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(139,92,246,0.12);
+            color: #b18bff;
+            font-size: 16px;
+        }
+
+        /* CARTÃO DE LOGIN */
+
+        .auth-card {
+            width: 100%;
+            background: rgba(17,17,25,0.94);
+            border: 1px solid #292633;
+            border-radius: 22px;
+            padding: 38px 32px;
+            box-shadow: 0 25px 90px rgba(0,0,0,0.4);
+            backdrop-filter: blur(20px);
+        }
+
+        .mobile-logo {
+            display: none;
+        }
+
+        .auth-card h2 {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .auth-subtitle {
+            color: #92909f;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        #googleBtn {
+            width: 100%;
+            height: 49px;
+            border-radius: 10px;
+            background: #20202a;
+            border: 1px solid #363440;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        #googleBtn:hover {
+            background: #2b2937;
+            border-color: #8b5cf6;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 25px 0;
+            color: #777482;
+            font-size: 11px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #302e39;
+        }
+
+        #authForm {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #authForm label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #d5d1df;
+            margin-bottom: 9px;
+        }
+
+        #authForm input {
+            width: 100%;
+            height: 49px;
+            background: #0e0e15;
+            border: 1px solid #34313f;
+            border-radius: 9px;
+            padding: 0 14px;
+            color: white;
+            outline: none;
+            font-size: 13px;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+
+        #authForm input:focus {
+            border-color: #9b72ff;
+            box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+        }
+
+        #authForm input::placeholder {
+            color: #656270;
+        }
+
+        #authBtn {
+            height: 50px;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #8b5cf6, #6d3bd1);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(139,92,246,0.2);
+            transition: 0.2s;
+        }
+
+        #authBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139,92,246,0.35);
+        }
+
+        #authBtn:disabled,
+        #googleBtn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #authMessage {
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 15px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .auth-switch {
+            text-align: center;
+            color: #9693a1;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        #toggleAuth {
+            background: none;
+            border: none;
+            color: #b18bff;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        #toggleAuth:hover {
+            color: white;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 27px;
+            color: #777482;
+            font-size: 11px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: #555260;
+            font-size: 10px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 850px) {
+            .auth-layout {
+                max-width: 460px;
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .brand-section {
+                display: none;
+            }
+
+            .mobile-logo {
+                display: block;
+                font-size: 25px;
+                font-weight: 800;
+                letter-spacing: -2px;
+                margin-bottom: 28px;
+            }
+
+            .mobile-logo span {
+                color: #a77aff;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 22px 15px;
+            }
+
+            .auth-card {
+                padding: 30px 22px;
+                border-radius: 17px;
+            }
+
+            .auth-card h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+    <div class="background-glow second"></div>
+
+    <main class="auth-container">
+
+        <div class="auth-layout">
+
+            <section class="brand-section">
+
+                <div class="logo">KG <span>IA.</span></div>
+
+                <div class="brand-tag">
+                    <span></span>
+                    O TEU ESPAÇO CRIATIVO
+                </div>
+
+                <h1>
+                    Transforma ideias em
+                    <span>realidade.</span>
+                </h1>
+
+                <p class="brand-description">
+                    Cria websites, desenvolve projetos e transforma
+                    as tuas ideias em experiências digitais com a KG IA.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <div class="feature-icon">✦</div>
+                        Criação de websites
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">▶</div>
+                        Criação de vídeos
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">⌘</div>
+                        Os teus projetos num só lugar
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="auth-card">
+
+                <div class="mobile-logo">
+                    KG <span>IA.</span>
+                </div>
+
+                <h2 id="authTitle">Bem-vindo de volta</h2>
+
+                <p class="auth-subtitle" id="authSubtitle">
+                    Entra na tua conta e continua a criar.
+                </p>
+
+                <button id="googleBtn" type="button">
+                    🌐 &nbsp; Continuar com Google
+                </button>
+
+                <div class="auth-divider">
+                    OU CONTINUA COM EMAIL
+                </div>
+
+                <form id="authForm">
+
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="teuemail@exemplo.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="password">Palavra-passe</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Mínimo de 6 caracteres"
+                        minlength="6"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button id="authBtn" type="submit">
+                        Entrar na KG IA
+                    </button>
+
+                </form>
+
+                <p id="authMessage" role="status" aria-live="polite"></p>
+
+                <p class="auth-switch">
+                    Ainda não tens conta?
+                    <button id="toggleAuth" type="button">
+                        Criar conta
+                    </button>
+                </p>
+
+                <a href="index.html" class="back-link">
+                    ← Voltar à página inicial
+                </a>
+
+                <div class="auth-footer">
+                    KG IA © 2026 · Cria sem limites.
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

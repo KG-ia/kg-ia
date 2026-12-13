@@ -1,0 +1,1756 @@
+
+/* =========================================
+   KG IA — DESIGN PRINCIPAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #09090d;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    border: none;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 250px;
+    background: #101016;
+    border-right: 1px solid #25252e;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 38px;
+}
+
+.logo span {
+    color: #9b72ff;
+}
+
+.new-project {
+    background: #8657f5;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.new-project:hover {
+    background: #a184ff;
+    transform: translateY(-2px);
+}
+
+.menu {
+    margin-top: 38px;
+}
+
+.menu-title {
+    color: #777783;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.menu-item {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: #aaaab5;
+    text-align: left;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #211a35;
+    color: #b99cff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.plan {
+    background: #191522;
+    border: 1px solid #34274e;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.plan span {
+    color: #c3a9ff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.plan p {
+    color: #85818f;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* ÁREA PRINCIPAL */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    border-bottom: 1px solid #22222a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    color: #aaaab5;
+    font-size: 13px;
+}
+
+.status {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #47d69b;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.profile {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #8254e8;
+    font-weight: bold;
+}
+
+/* APRESENTAÇÃO */
+
+.hero {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    padding: 65px 25px;
+    text-align: center;
+}
+
+.tag {
+    display: inline-block;
+    color: #b99cff;
+    background: #1d1730;
+    border: 1px solid #38285d;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: #a47aff;
+}
+
+.subtitle {
+    color: #9696a4;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 510px;
+    margin: 20px auto 35px;
+}
+
+/* CAIXA DE CRIAÇÃO */
+
+.workspace {
+    background: #14141c;
+    border: 1px solid #393144;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: left;
+    box-shadow: 0 15px 60px #00000055;
+}
+
+.workspace-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.tab {
+    background: transparent;
+    color: #858591;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.tab.active {
+    background: #2a2040;
+    color: #c4aaff;
+}
+
+textarea {
+    width: 100%;
+    height: 140px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: vertical;
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+textarea::placeholder {
+    color: #666675;
+}
+
+.workspace-footer {
+    border-top: 1px solid #30303a;
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.workspace-footer span {
+    color: #898997;
+    font-size: 11px;
+}
+
+.workspace-footer button {
+    background: linear-gradient(135deg, #9568ff, #7144d6);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.workspace-footer button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #8657f555;
+}
+
+/* =========================================
+   RESULTADOS DO WEBSITE
+========================================= */
+
+.result-area {
+    margin-top: 45px;
+    text-align: left;
+    width: 100%;
+    animation: appear 0.5s ease;
+}
+
+.result-area > h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+#resultMessage {
+    color: #9696a4;
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+#websitePreview {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* =========================================
+   EDITOR DE CÓDIGO
+========================================= */
+
+.code-section {
+    margin-top: 35px;
+    background: #111117;
+    border: 1px solid #30263f;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px #00000055;
+    text-align: left;
+    animation: appear 0.5s ease;
+}
+
+/* CABEÇALHO DO EDITOR */
+
+.code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    background: linear-gradient(135deg, #191421, #111117);
+    border-bottom: 1px solid #30263f;
+}
+
+.code-header h2 {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.code-header p {
+    font-size: 12px;
+    color: #898997;
+}
+
+.code-status {
+    background: #251b39;
+    border: 1px solid #49346b;
+    color: #bd9cff;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* SEPARADORES HTML CSS JS */
+
+.code-tabs {
+    display: flex;
+    gap: 5px;
+    padding: 12px 15px 0;
+    background: #15151d;
+    border-bottom: 1px solid #292632;
+}
+
+.code-tab {
+    position: relative;
+    background: transparent;
+    color: #777783;
+    padding: 13px 18px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 8px 8px 0 0;
+    transition: 0.25s;
+}
+
+.code-tab:hover {
+    color: #d4c2ff;
+    background: #211a30;
+}
+
+.code-tab.active {
+    color: #c4aaff;
+    background: #251c38;
+}
+
+.code-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    background: #a47aff;
+    border-radius: 5px 5px 0 0;
+    box-shadow: 0 0 10px #9568ff;
+}
+
+/* JANELA DO CÓDIGO */
+
+.code-editor {
+    background: #0d0d13;
+    overflow: hidden;
+}
+
+.editor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    background: #17151e;
+    border-bottom: 1px solid #292633;
+}
+
+#fileName {
+    color: #b99cff;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
+#copyCodeBtn {
+    background: #2b2042;
+    border: 1px solid #49336e;
+    color: #c9b3ff;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+#copyCodeBtn:hover {
+    background: #7046bd;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* TEXTO DO CÓDIGO */
+
+.code-editor pre {
+    width: 100%;
+    max-height: 520px;
+    min-height: 220px;
+    overflow: auto;
+    padding: 23px;
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: #59417e #111117;
+}
+
+.code-editor pre::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.code-editor pre::-webkit-scrollbar-track {
+    background: #111117;
+}
+
+.code-editor pre::-webkit-scrollbar-thumb {
+    background: #59417e;
+    border-radius: 10px;
+}
+
+.code-editor code {
+    display: block;
+    color: #d5d0e3;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+    tab-size: 4;
+}
+
+/* BOTÃO ZIP */
+
+#downloadZipBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px;
+    padding: 13px 20px !important;
+    background: linear-gradient(135deg, #9568ff, #7144d6) !important;
+    border: 1px solid #a47aff !important;
+    border-radius: 9px !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    transition: 0.3s;
+}
+
+#downloadZipBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 25px #8657f566;
+}
+
+#downloadZipBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* =========================================
+   SUGESTÕES
+========================================= */
+
+.suggestions {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.suggestions p {
+    color: #777783;
+    font-size: 11px;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+.suggestions button {
+    background: #17171f;
+    border: 1px solid #292933;
+    padding: 10px 13px;
+    border-radius: 30px;
+    color: #aaaab5;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.suggestions button:hover {
+    border-color: #9568ff;
+    color: white;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #555561;
+    font-size: 11px;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TELEMÓVEIS
+========================================= */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .hero {
+        padding: 50px 18px;
+    }
+
+    h1 {
+        font-size: 37px;
+    }
+
+    .workspace-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .workspace-footer button {
+        width: 100%;
+    }
+
+    .code-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .code-tabs {
+        padding: 10px 8px 0;
+        gap: 2px;
+    }
+
+    .code-tab {
+        flex: 1;
+        padding: 12px 5px;
+        font-size: 10px;
+    }
+
+    .code-editor pre {
+        padding: 15px;
+        max-height: 400px;
+    }
+
+    .code-editor code {
+        font-size: 11px;
+    }
+
+    .editor-top {
+        padding: 12px;
+    }
+
+    #copyCodeBtn {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+
+    #downloadZipBtn {
+        width: calc(100% - 36px);
+    }
+}
+
+
+/* =====================================
+   KG IA — VIDEO STUDIO
+===================================== */
+
+.video-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.video-option {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.video-option label {
+    color: #c4b5fd;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.video-option select {
+    width: 100%;
+    padding: 13px;
+    background: #15151f;
+    color: white;
+    border: 1px solid #333044;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+}
+
+.video-option select:focus {
+    border-color: #9b72ff;
+}
+
+#videoPrompt {
+    width: 100%;
+    min-height: 150px;
+    resize: vertical;
+    padding: 18px;
+    background: #15151f;
+    color: white;
+    border: 1px solid #302b40;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+#videoPrompt:focus {
+    border-color: #9b72ff;
+    box-shadow: 0 0 0 3px rgba(155, 114, 255, 0.1);
+}
+
+#generateVideoBtn {
+    background: linear-gradient(135deg, #9b72ff, #7041dc);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#generateVideoBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(155, 114, 255, 0.3);
+}
+
+#generateVideoBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.video-summary {
+    background: #15121f;
+    border: 1px solid #443269;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.video-summary h3 {
+    color: white;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.video-summary p {
+    color: #b49aff;
+    font-size: 12px;
+}
+
+.video-scene {
+    background: #111119;
+    border: 1px solid #292638;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+.video-scene:hover {
+    border-color: #8056d9;
+    transform: translateY(-2px);
+}
+
+.video-scene h3 {
+    color: #b99cff;
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.video-scene p {
+    color: #d0cfda;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.video-screen-text {
+    background: #201a31;
+    color: #c5aaff;
+    border: 1px solid #49366e;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 14px 0;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.video-scene span {
+    color: #89859a;
+    font-size: 12px;
+}
+
+.video-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.video-actions button {
+    background: #211a32;
+    color: white;
+    border: 1px solid #57417e;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.video-actions button:hover {
+    background: #7041dc;
+    border-color: #9b72ff;
+}
+
+@media (max-width: 700px) {
+    .video-options {
+        grid-template-columns: 1fr;
+    }
+
+    .video-actions {
+        flex-direction: column;
+    }
+
+    .video-actions button {
+        width: 100%;
+    }
+}
+
+
+/* ======================================
+   KG IA — PLANOS
+====================================== */
+
+.plans-section {
+    width: 100%;
+    max-width: 1050px;
+    margin: 90px auto 45px;
+    padding: 35px 20px;
+}
+
+.plans-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.plans-heading h2 {
+    font-size: 34px;
+    margin: 15px 0 10px;
+}
+
+.plans-heading h2 span {
+    color: #a78bfa;
+}
+
+.plans-heading p {
+    color: #999;
+    font-size: 14px;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.plan-card {
+    position: relative;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 20px;
+    background: #111;
+    overflow: hidden;
+}
+
+.premium-card {
+    border: 1px solid rgba(167,139,250,0.55);
+    background: linear-gradient(145deg, #191326, #101014 75%);
+    box-shadow: 0 0 35px rgba(139,92,246,0.10);
+}
+
+.plan-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.plan-card-top h3 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.plan-label,
+.coming-soon {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    color: #aaa;
+}
+
+.coming-soon {
+    background: rgba(167,139,250,0.15);
+    color: #c4b5fd;
+}
+
+.premium-badge {
+    color: #c4b5fd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin: 25px 0 12px;
+}
+
+.plan-price strong {
+    font-size: 32px;
+    color: #fff;
+}
+
+.plan-price span {
+    color: #999;
+    font-size: 13px;
+}
+
+.plan-card > p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.plan-features {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+    color: #ddd;
+    font-size: 13px;
+}
+
+.premium-card .plan-features {
+    color: #eee;
+}
+
+.plan-button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #222;
+    color: #aaa;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+.premium-button {
+    background: linear-gradient(100deg, #7c3aed, #a78bfa);
+    border: none;
+    color: white;
+    opacity: 0.75;
+}
+
+.plans-note {
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plans-section {
+        margin-top: 55px;
+        padding: 20px 12px;
+    }
+
+    .plans-heading h2 {
+        font-size: 27px;
+    }
+}
+
+
+/* ======================================
+   KG IA — LIQUID GLASS PLANS
+====================================== */
+
+.plans-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.plan-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.18),
+        0 15px 45px rgba(0,0,0,0.25);
+    transition: transform 0.35s ease, border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.plan-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.16),
+        transparent 35%,
+        transparent 65%,
+        rgba(255,255,255,0.04)
+    );
+    opacity: 0.8;
+}
+
+.plan-card::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -60%;
+    width: 50%;
+    height: 300%;
+    transform: rotate(30deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.09),
+        transparent
+    );
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.plan-card:hover::after {
+    left: 130%;
+}
+
+.plan-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255,255,255,0.32);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.22),
+        0 20px 55px rgba(0,0,0,0.4);
+}
+
+.premium-card {
+    background: rgba(116, 74, 190, 0.12);
+    border: 1px solid rgba(181, 145, 255, 0.4);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.18),
+        0 0 35px rgba(139,92,246,0.13);
+}
+
+.premium-card:hover {
+    border-color: rgba(196,181,253,0.75);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.25),
+        0 0 45px rgba(139,92,246,0.22);
+}
+
+.plan-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.plan-button {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.premium-button {
+    background: linear-gradient(
+        120deg,
+        rgba(124,58,237,0.85),
+        rgba(167,139,250,0.75)
+    );
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plan-card,
+    .plan-card::after {
+        transition: none;
+    }
+}
+
+
+/* ======================================
+   KG IA — LIQUID GLASS BUTTONS
+====================================== */
+
+/* Botões principais */
+#createBtn,
+#generateVideoBtn,
+#newProjectBtn,
+#saveProjectBtn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    color: #fff;
+    font-weight: 700;
+
+    background: linear-gradient(
+        135deg,
+        rgba(167,139,250,0.28),
+        rgba(124,58,237,0.16)
+    );
+
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 13px;
+
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.25),
+        0 8px 25px rgba(0,0,0,0.2);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Reflexo do vidro */
+#createBtn::before,
+#generateVideoBtn::before,
+#newProjectBtn::before,
+#saveProjectBtn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.20),
+        transparent 45%,
+        rgba(255,255,255,0.04)
+    );
+}
+
+/* Brilho ao passar o rato */
+#createBtn:hover,
+#generateVideoBtn:hover,
+#newProjectBtn:hover,
+#saveProjectBtn:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(196,181,253,0.65);
+
+    background: linear-gradient(
+        135deg,
+        rgba(167,139,250,0.42),
+        rgba(124,58,237,0.28)
+    );
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.3),
+        0 12px 30px rgba(139,92,246,0.2);
+}
+
+/* Efeito ao clicar */
+#createBtn:active,
+#generateVideoBtn:active,
+#newProjectBtn:active,
+#saveProjectBtn:active {
+    transform: scale(0.97);
+}
+
+/* Estado desativado */
+#createBtn:disabled,
+#generateVideoBtn:disabled,
+#newProjectBtn:disabled,
+#saveProjectBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Novo projeto */
+#newProjectBtn {
+    width: 100%;
+    padding: 13px;
+}
+
+/* Botões de criação */
+#createBtn,
+#generateVideoBtn {
+    padding: 13px 20px;
+}
+
+/* Guardar projeto */
+#saveProjectBtn {
+    padding: 11px 18px;
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    #createBtn,
+    #generateVideoBtn,
+    #newProjectBtn,
+    #saveProjectBtn {
+        transition: none;
+    }
+}
+
+
+/* ======================================
+   KG IA — LOGO LIQUID GLASS
+====================================== */
+
+.logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 17px;
+    margin-bottom: 25px;
+
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.13),
+        rgba(139,92,246,0.12)
+    );
+
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 14px;
+
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.25),
+        0 5px 25px rgba(139,92,246,0.12);
+
+    overflow: hidden;
+}
+
+/* Reflexo da logo */
+.logo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.22),
+        transparent 45%,
+        rgba(167,139,250,0.12)
+    );
+}
+
+/* Letras IA */
+.logo span {
+    position: relative;
+    z-index: 1;
+
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #c4b5fd,
+        #8b5cf6
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 8px rgba(167,139,250,0.45));
+}
+
+/* KG acima do reflexo */
+.logo {
+    isolation: isolate;
+}
+
+.logo {
+    text-shadow: 0 0 15px rgba(255,255,255,0.12);
+}
+
+
+/* ======================================
+   KG IA — BRILHO AUTOMÁTICO A CADA 5 SEGUNDOS
+====================================== */
+
+.logo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -120%;
+    width: 65%;
+    height: 200%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.12),
+        rgba(255,255,255,0.75),
+        rgba(255,255,255,0.12),
+        transparent
+    );
+
+    transform: rotate(25deg);
+    pointer-events: none;
+    z-index: 2;
+
+    animation: kgLogoShine 5s ease-in-out infinite;
+}
+
+@keyframes kgLogoShine {
+    0%, 75% {
+        left: -120%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+
+/* ==========================================
+   KG IA — RESPONSIVE DESIGN
+   MOBILE + TABLET + DESKTOP
+========================================== */
+
+/* Prevenção de barras horizontais */
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main {
+    min-width: 0;
+    width: 100%;
+}
+
+.hero {
+    min-width: 0;
+}
+
+.workspace,
+.result-area,
+.code-section,
+.plans-section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+#websitePreview iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (min-width: 751px) and (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+        flex-shrink: 0;
+        padding: 24px 14px;
+    }
+
+    .topbar {
+        padding: 0 25px;
+    }
+
+    .hero {
+        padding: 50px 25px;
+    }
+
+    .plans-section {
+        padding: 30px 20px;
+    }
+
+    .plan-card {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: clamp(35px, 5vw, 48px);
+    }
+
+    .workspace {
+        padding: 17px;
+    }
+}
+
+/* ==========================================
+   TELEMÓVEIS
+========================================== */
+
+@media (max-width: 750px) {
+
+    /* Estrutura geral */
+
+    .app {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    /* Sidebar transformada em navegação superior */
+
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 13px 14px;
+        gap: 12px;
+        border-right: none;
+        border-bottom: 1px solid #292532;
+        overflow: hidden;
+    }
+
+    .logo {
+        align-self: flex-start;
+        margin: 0;
+        font-size: 23px;
+        padding: 7px 13px;
+    }
+
+    .new-project {
+        width: 100%;
+        padding: 11px;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 7px;
+        width: 100%;
+        margin-top: 0;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .menu-item {
+        flex: 0 0 auto;
+        width: auto;
+        white-space: nowrap;
+        padding: 11px 13px;
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-top: 0;
+    }
+
+    .sidebar-bottom .plan {
+        display: none;
+    }
+
+    .sidebar-bottom .menu-item {
+        width: auto;
+        margin: 0;
+    }
+
+    /* Barra superior */
+
+    .topbar {
+        height: 58px;
+        padding: 0 16px;
+        font-size: 11px;
+    }
+
+    .profile {
+        flex-shrink: 0;
+    }
+
+    /* Área principal */
+
+    .hero {
+        width: 100%;
+        padding: 42px 14px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-size: clamp(30px, 8vw, 40px);
+        letter-spacing: -1.5px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin: 16px auto 25px;
+    }
+
+    .tag {
+        font-size: 9px;
+        padding: 7px 11px;
+    }
+
+    /* Workspace */
+
+    .workspace {
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+    .workspace-tabs {
+        flex-wrap: wrap;
+    }
+
+    .tab {
+        flex: 1;
+        padding: 11px 8px;
+    }
+
+    textarea,
+    #videoPrompt {
+        min-height: 130px;
+        font-size: 13px;
+    }
+
+    .workspace-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .workspace-footer button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Resultados */
+
+    .result-area {
+        margin-top: 30px;
+    }
+
+    .result-area > h2 {
+        font-size: 21px;
+    }
+
+    #websitePreview {
+        width: 100%;
+    }
+
+    /* Editor de código */
+
+    .code-header {
+        padding: 16px;
+    }
+
+    .code-editor pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .code-editor code {
+        font-size: 10px;
+    }
+
+    /* Vídeo */
+
+    .video-options {
+        grid-template-columns: 1fr;
+    }
+
+    .video-actions {
+        flex-direction: column;
+    }
+
+    .video-actions button {
+        width: 100%;
+    }
+
+    .video-scene {
+        padding: 15px;
+    }
+
+    /* Sugestões */
+
+    .suggestions {
+        gap: 8px;
+    }
+
+    .suggestions button {
+        max-width: 100%;
+    }
+
+    /* Planos */
+
+    .plans-section {
+        width: 100%;
+        margin: 45px auto 25px;
+        padding: 20px 12px;
+    }
+
+    .plans-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .plan-card {
+        padding: 22px;
+    }
+
+    .plans-heading h2 {
+        font-size: 27px;
+    }
+
+    .plan-price strong {
+        font-size: 29px;
+    }
+
+    /* Rodapé */
+
+    footer {
+        padding: 22px 12px;
+    }
+}
+
+/* ==========================================
+   TELEMÓVEIS PEQUENOS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .sidebar {
+        padding: 11px;
+    }
+
+    .hero {
+        padding: 32px 10px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .workspace {
+        padding: 11px;
+    }
+
+    .plan-card {
+        padding: 18px;
+    }
+
+    .plan-price strong {
+        font-size: 26px;
+    }
+
+    .code-tab {
+        font-size: 9px;
+        padding: 11px 3px;
+    }
+}
+
+/* ==========================================
+   DISPOSITIVOS SEM HOVER
+========================================== */
+
+@media (hover: none) {
+
+    .plan-card:hover,
+    .video-scene:hover,
+    .new-project:hover {
+        transform: none;
+    }
+
+}
+
+/* Respeitar preferência por menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* ==================================
+   KG IA — PURPLE LIQUID GLASS TITLE
+================================== */
+
+.hero h1 {
+    color: transparent;
+
+    background: linear-gradient(
+        110deg,
+        #c4a5ff 0%,
+        #ffffff 20%,
+        #a855f7 45%,
+        #e9d5ff 65%,
+        #9333ea 85%,
+        #ffffff 100%
+    );
+
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.35));
+
+    animation: purpleLiquidGlow 8s ease-in-out infinite;
+}
+
+@keyframes purpleLiquidGlow {
+    0%, 100% {
+        background-position: 0% center;
+        filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.25));
+    }
+
+    50% {
+        background-position: 100% center;
+        filter:
+            drop-shadow(0 0 12px rgba(168, 85, 247, 0.8))
+            drop-shadow(0 0 25px rgba(147, 51, 234, 0.45));
+    }
+}

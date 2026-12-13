@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0f">
+    <title>KG IA — Cria sem limites</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">KG <span>IA</span></div>
+
+        <button class="new-project" id="newProjectBtn">
+            + Novo projeto
+        </button>
+
+        <div class="menu">
+
+            <p class="menu-title">MENU PRINCIPAL</p>
+
+            <button class="menu-item active" id="homeBtn">⌂ Início</button>
+            <button class="menu-item" id="websiteMenuBtn">✦ Criar website</button>
+            <button class="menu-item" id="videoMenuBtn">▶ Criar vídeo</button>
+            <button class="menu-item" id="projectsBtn">◷ Meus projetos</button>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="plan">
+                <span>Plano gratuito</span>
+                <p>Explora o poder da KG IA.</p>
+            </div>
+
+            <button class="menu-item" id="settingsBtn">
+                ⚙ Definições
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <span class="status"></span>
+                KG IA está pronta
+            </div>
+
+            <button class="profile">K</button>
+
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="tag">✦ INTELIGÊNCIA ARTIFICIAL</div>
+
+            <h1>
+                Transforma as tuas ideias<br>
+                em <span>realidade.</span>
+            </h1>
+
+            <p class="subtitle">
+                Cria websites e vídeos profissionais apenas
+                descrevendo aquilo que imaginas.
+            </p>
+
+            <!-- WORKSPACE -->
+            <div class="workspace">
+
+                <div class="workspace-tabs">
+
+                    <button class="tab active" id="websiteTab">
+                        ✦ Website
+                    </button>
+
+                    <button class="tab" id="videoTab">
+                        ▶ Vídeo
+                    </button>
+
+                </div>
+
+                <!-- CRIADOR DE WEBSITES -->
+                <div id="websitePanel">
+
+                    <textarea
+                        id="prompt"
+                        placeholder="Descreve o website que queres criar... Ex: Quero uma loja online moderna, preta e dourada, com carrinho de compras..."
+                    ></textarea>
+
+                    <div class="workspace-footer">
+
+                        <span>✦ KG IA Builder</span>
+
+                        <button id="createBtn">
+                            Criar com KG IA ↗
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- ESTÚDIO DE VÍDEOS -->
+                <div id="videoPanel" style="display:none;">
+
+                    <textarea
+                        id="videoPrompt"
+                        placeholder="Descreve o vídeo que queres criar... Ex: Um anúncio cinematográfico para uma marca de ténis..."
+                    ></textarea>
+
+                    <div class="video-options">
+
+                        <div class="video-option">
+
+                            <label for="videoFormat">Formato</label>
+
+                            <select id="videoFormat">
+                                <option value="tiktok">TikTok (9:16)</option>
+                                <option value="reels">Instagram Reels (9:16)</option>
+                                <option value="youtube">YouTube (16:9)</option>
+                                <option value="square">Quadrado (1:1)</option>
+                            </select>
+
+                        </div>
+
+                        <div class="video-option">
+
+                            <label for="videoDuration">Duração</label>
+
+                            <select id="videoDuration">
+                                <option value="15">15 segundos</option>
+                                <option value="30" selected>30 segundos</option>
+                                <option value="45">45 segundos</option>
+                                <option value="60">60 segundos</option>
+                            </select>
+
+                        </div>
+
+                        <div class="video-option">
+
+                            <label for="videoStyle">Estilo</label>
+
+                            <select id="videoStyle">
+                                <option value="cinematic">Cinematográfico</option>
+                                <option value="commercial">Publicidade</option>
+                                <option value="documentary">Documentário</option>
+                                <option value="social">Redes sociais</option>
+                                <option value="motivational">Motivacional</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="workspace-footer">
+
+                        <span>▶ KG IA Video Studio</span>
+
+                        <button id="generateVideoBtn">
+                            Gerar vídeo ↗
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESULTADOS DO WEBSITE -->
+            <div id="resultArea" class="result-area" style="display:none;">
+
+                <h2>O teu projeto</h2>
+
+                <p id="resultMessage"></p>
+
+                <div id="websitePreview"></div>
+
+                <div id="codeSection" class="code-section" style="display:none;">
+
+                    <div class="code-header">
+
+                        <div>
+                            <h2>Código do teu website</h2>
+                            <p>Os ficheiros gerados pela KG IA.</p>
+                        </div>
+
+                        <span class="code-status">3 FICHEIROS</span>
+
+                    </div>
+
+                    <div class="code-tabs">
+
+                        <button class="code-tab active" data-code="html">HTML</button>
+                        <button class="code-tab" data-code="css">CSS</button>
+                        <button class="code-tab" data-code="js">JavaScript</button>
+
+                    </div>
+
+                    <div class="code-editor">
+
+                        <div class="editor-top">
+
+                            <span id="fileName">index.html</span>
+
+                            <button id="copyCodeBtn">
+                                Copiar código
+                            </button>
+
+                        </div>
+
+                        <pre><code id="generatedCode"></code></pre>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESULTADOS DO VÍDEO -->
+            <div id="videoResultArea" class="result-area" style="display:none;">
+
+                <h2>O teu vídeo</h2>
+
+                <p id="videoResultMessage"></p>
+
+                <div id="videoStoryboard"></div>
+
+                <div class="video-actions">
+
+                    <button id="playNarrationBtn">
+                        ▶ Ouvir narração
+                    </button>
+
+                    <button id="stopNarrationBtn">
+                        ■ Parar narração
+                    </button>
+
+                    <button id="downloadScriptBtn">
+                        ⬇ Descarregar roteiro
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SUGESTÕES WEBSITE -->
+            <div class="suggestions" id="websiteSuggestions">
+
+                <p>Começa com uma ideia:</p>
+
+                <button onclick="setPrompt('Quero criar uma loja online moderna e profissional.')">
+                    🛍 Loja online
+                </button>
+
+                <button onclick="setPrompt('Quero criar um website profissional para uma empresa.')">
+                    🏢 Empresa
+                </button>
+
+                <button onclick="setPrompt('Quero criar um portfólio pessoal moderno.')">
+                    🎨 Portfólio
+                </button>
+
+            </div>
+
+            <!-- SUGESTÕES VÍDEO -->
+            <div class="suggestions" id="videoSuggestions" style="display:none;">
+
+                <p>Experimenta uma ideia:</p>
+
+                <button onclick="setVideoPrompt('Cria um anúncio cinematográfico para uma marca de roupa de luxo.')">
+                    🎬 Anúncio
+                </button>
+
+                <button onclick="setVideoPrompt('Cria um vídeo motivacional sobre nunca desistir dos sonhos.')">
+                    🔥 Motivação
+                </button>
+
+                <button onclick="setVideoPrompt('Cria um vídeo promocional para uma loja online de ténis.')">
+                    👟 Promoção
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PLANOS KG IA -->
+        <section class="plans-section">
+
+            <div class="plans-heading">
+
+                <div class="tag">✦ PLANOS KG IA</div>
+
+                <h2>
+                    Escolhe o teu <span>nível.</span>
+                </h2>
+
+                <p>
+                    Mais possibilidades para transformar as tuas ideias em realidade.
+                </p>
+
+            </div>
+
+            <div class="plans-grid">
+
+                <!-- PLANO GRATUITO -->
+                <div class="plan-card">
+
+                    <div class="plan-card-top">
+
+                        <h3>Free</h3>
+
+                        <span class="plan-label">
+                            ATUAL
+                        </span>
+
+                    </div>
+
+                    <div class="plan-price">
+                        <strong>0 MT</strong>
+                        <span>/ sempre</span>
+                    </div>
+
+                    <p>
+                        Começa a explorar a KG IA gratuitamente.
+                    </p>
+
+                    <div class="plan-features">
+
+                        <div>✓ Criador de websites</div>
+                        <div>✓ Estúdio de vídeos</div>
+                        <div>✓ Ferramentas básicas</div>
+
+                    </div>
+
+                    <button class="plan-button current-plan" disabled>
+                        Plano atual
+                    </button>
+
+                </div>
+
+                <!-- PLANO PREMIUM -->
+                <div class="plan-card premium-card">
+
+                    <div class="premium-badge">
+                        ✦ PREMIUM
+                    </div>
+
+                    <div class="plan-card-top">
+
+                        <h3>Premium</h3>
+
+                        <span class="coming-soon">
+                            EM BREVE
+                        </span>
+
+                    </div>
+
+                    <div class="plan-price">
+
+                        <strong>399,99 MT</strong>
+
+                        <span>/ mês</span>
+
+                    </div>
+
+                    <p>
+                        Mais poder, mais ferramentas e mais liberdade para criar.
+                    </p>
+
+                    <div class="plan-features">
+
+                        <div>✦ Acesso às funcionalidades Premium</div>
+                        <div>✦ Ferramentas avançadas de criação</div>
+                        <div>✦ Mais possibilidades de criação</div>
+                        <div>✦ Experiência Premium KG IA</div>
+
+                    </div>
+
+                    <button class="plan-button premium-button" disabled>
+                        Disponível em breve
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="plans-note">
+                Os planos e funcionalidades podem sofrer alterações antes do lançamento.
+            </p>
+
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer>
+            KG IA © 2026 — Cria sem limites.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- BIBLIOTECAS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- MOTORES DA KG IA -->
+<script src="script.js"></script>
+<script src="engine.js"></script>
+<script src="design.js"></script>
+<script src="generator.js"></script>
+<script src="app.js"></script>
+<script src="video.js"></script>
+<script src="video-renderer.js"></script>
+
+</body>
+</html>
